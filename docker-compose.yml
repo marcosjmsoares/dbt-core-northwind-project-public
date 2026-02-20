@@ -1,9 +1,7 @@
-version: '3'
-
 services:
   db:
     container_name: db
-    image: postgres:latest
+    image: postgres:14
     environment:
       POSTGRES_DB: northwind
       POSTGRES_USER: postgres
@@ -16,7 +14,7 @@ services:
     ports:
       - 55432:5432
     networks:
-      - db
+      - northwind-network
 
   pgadmin:
     container_name: pgadmin
@@ -34,10 +32,45 @@ services:
     ports:
       - 5050:5050
     networks:
+      - northwind-network
+
+  dbt-core:
+    container_name: dbt-core
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      DBT_PROFILES_DIR: /northwind
+      DB_HOST_DEV: db
+      DB_PORT_DEV: 5432
+      DB_NAME_DEV: northwind
+      DB_USER_DEV: postgres
+      DB_PASS_DEV: postgres
+      DB_SCHEMA_DEV: public
+      DB_THREADS_DEV: 1
+      DB_TYPE_DEV: postgres
+
+      DB_NAME_PROD: northwind
+      DB_HOST_PROD: db
+      DB_USER_PROD: postgres
+      DB_PASS_PROD: postgres
+      DB_PORT_PROD: 5432
+      DB_SCHEMA_PROD: public
+      DB_THREADS_PROD: 1
+      DB_TYPE_PROD: postgres
+    volumes:
+      - .:/usr/app
+      - ./dbt/target:/usr/app/dbt/target
+      - ./profiles.yml:/northwind/profiles.yml
+    ports:
+      - 8081:8081
+    depends_on:
       - db
+    networks:
+      - northwind-network
 
 networks:
-  db:
+  northwind-network:
     driver: bridge
 
 volumes:

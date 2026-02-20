@@ -1,0 +1,72 @@
+[0m19:08:13.789724 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x730b2ab2a4e0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x730b2b0e0f20>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x730b2b21a270>]}
+
+
+============================== 19:08:13.796700 | c155f2af-3ab3-4fcd-8d5b-cfe1b6be5747 ==============================
+[0m19:08:13.796700 [info ] [MainThread]: Running with dbt=1.8.1
+[0m19:08:13.797675 [debug] [MainThread]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'write_json': 'True', 'log_cache_events': 'False', 'partial_parse': 'True', 'cache_selected_only': 'False', 'profiles_dir': '/northwind', 'debug': 'False', 'version_check': 'True', 'log_path': 'logs', 'warn_error': 'None', 'fail_fast': 'False', 'use_colors': 'True', 'use_experimental_parser': 'False', 'no_print': 'None', 'quiet': 'False', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'introspect': 'True', 'log_format': 'default', 'static_parser': 'True', 'target_path': 'None', 'invocation_command': 'dbt debug', 'send_anonymous_usage_stats': 'True'}
+[0m19:08:13.812616 [info ] [MainThread]: dbt version: 1.8.1
+[0m19:08:13.813552 [info ] [MainThread]: python version: 3.12.12
+[0m19:08:13.814576 [info ] [MainThread]: python path: /usr/local/bin/python3.12
+[0m19:08:13.815765 [info ] [MainThread]: os info: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.41
+[0m19:08:13.819000 [error] [MainThread]: Encountered an error:
+[Errno 21] Is a directory: '/northwind/profiles.yml'
+[0m19:08:13.825009 [error] [MainThread]: Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/dbt/cli/requires.py", line 138, in wrapper
+    result, success = func(*args, **kwargs)
+                      ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/dbt/cli/requires.py", line 101, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/dbt/cli/main.py", line 405, in debug
+    results = task.run()
+              ^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/dbt/task/debug.py", line 120, in run
+    load_profile_status: SubtaskStatus = self._load_profile()
+                                         ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/dbt/task/debug.py", line 201, in _load_profile
+    dbt_common.clients.system.load_file_contents(self.profile_path)
+  File "/usr/local/lib/python3.12/site-packages/dbt_common/clients/system.py", line 173, in load_file_contents
+    with open(path, "rb") as handle:
+         ^^^^^^^^^^^^^^^^
+IsADirectoryError: [Errno 21] Is a directory: '/northwind/profiles.yml'
+
+[0m19:08:13.827441 [debug] [MainThread]: Resource report: {"command_name": "debug", "command_wall_clock_time": 0.07597061, "process_user_time": 1.018235, "process_kernel_time": 0.142079, "process_mem_max_rss": "89632", "process_in_blocks": "93904", "process_out_blocks": "1688", "command_success": false}
+[0m19:08:13.828441 [debug] [MainThread]: Command `dbt debug` failed at 19:08:13.828280 after 0.08 seconds
+[0m19:08:13.829057 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x730b2b1e7bf0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x730b2b624140>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x730b2a56fc50>]}
+[0m19:08:13.829720 [debug] [MainThread]: Flushing usage events
+[0m19:50:22.084383 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a1fc53972c0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a1fc53ba0c0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a1fc63f3dd0>]}
+
+
+============================== 19:50:22.087584 | c9b3d14c-2a1f-4a0f-8496-19e73a3ef929 ==============================
+[0m19:50:22.087584 [info ] [MainThread]: Running with dbt=1.8.1
+[0m19:50:22.088569 [debug] [MainThread]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'log_cache_events': 'False', 'write_json': 'True', 'partial_parse': 'True', 'cache_selected_only': 'False', 'profiles_dir': '/northwind', 'debug': 'False', 'version_check': 'True', 'log_path': 'logs', 'fail_fast': 'False', 'warn_error': 'None', 'use_colors': 'True', 'use_experimental_parser': 'False', 'no_print': 'None', 'quiet': 'False', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'invocation_command': 'dbt debug', 'log_format': 'default', 'static_parser': 'True', 'target_path': 'None', 'introspect': 'True', 'send_anonymous_usage_stats': 'True'}
+[0m19:50:22.096615 [info ] [MainThread]: dbt version: 1.8.1
+[0m19:50:22.097395 [info ] [MainThread]: python version: 3.12.12
+[0m19:50:22.097938 [info ] [MainThread]: python path: /usr/local/bin/python3.12
+[0m19:50:22.098729 [info ] [MainThread]: os info: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.41
+[0m19:50:22.101673 [error] [MainThread]: Encountered an error:
+[Errno 21] Is a directory: '/northwind/profiles.yml'
+[0m19:50:22.103976 [error] [MainThread]: Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/dbt/cli/requires.py", line 138, in wrapper
+    result, success = func(*args, **kwargs)
+                      ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/dbt/cli/requires.py", line 101, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/dbt/cli/main.py", line 405, in debug
+    results = task.run()
+              ^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/dbt/task/debug.py", line 120, in run
+    load_profile_status: SubtaskStatus = self._load_profile()
+                                         ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/dbt/task/debug.py", line 201, in _load_profile
+    dbt_common.clients.system.load_file_contents(self.profile_path)
+  File "/usr/local/lib/python3.12/site-packages/dbt_common/clients/system.py", line 173, in load_file_contents
+    with open(path, "rb") as handle:
+         ^^^^^^^^^^^^^^^^
+IsADirectoryError: [Errno 21] Is a directory: '/northwind/profiles.yml'
+
+[0m19:50:22.105473 [debug] [MainThread]: Resource report: {"command_name": "debug", "command_wall_clock_time": 0.0581723, "process_user_time": 0.812622, "process_kernel_time": 0.047801, "process_mem_max_rss": "88752", "command_success": false, "process_in_blocks": "0", "process_out_blocks": "0"}
+[0m19:50:22.106409 [debug] [MainThread]: Command `dbt debug` failed at 19:50:22.106285 after 0.06 seconds
+[0m19:50:22.107010 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a1fc5ac39e0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a1fc4771a00>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a1fc47709e0>]}
+[0m19:50:22.107847 [debug] [MainThread]: Flushing usage events

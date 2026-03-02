@@ -3,6 +3,6 @@
     
     
   as (
-    -- models/orders.sql
+    -- models/orders.sql
 select * from customers
   );

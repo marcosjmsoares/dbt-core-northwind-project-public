@@ -1,0 +1,12 @@
+jornada_dw:
+  outputs:
+    dev:
+      dbname: dbt_db
+      host: localhost
+      pass: dbtpassword
+      port: 5433
+      schema: public
+      threads: 4
+      type: postgres
+      user: dbtuser
+  target: dev

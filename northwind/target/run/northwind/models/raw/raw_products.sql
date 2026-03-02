@@ -3,6 +3,6 @@
     
     
   as (
-    -- models/products.sql
+    -- models/products.sql
 select * from products
   );

@@ -1,0 +1,23 @@
+- erro ao abrir documentacao. 
+
+solução 1: tive que mudar o profiles.yml e colocar localhost e porta 55432 para ambiente dev
+
+solução 2: tive que setar a imagem oficial do dbt no docker compose, ai funcionou.
+
+solução 3: rodei os comandos abaixos para abrir a documentacao.  usando o comando dbt docs serve nao abriu.
+
+dbt run
+dbt docs generate
+cd target
+python -m http.server 8000
+explorer http://localhost:8000/index.html
+
+----------------------------------------------------------------------------------------
+
+comandos explicados
+dbt debug - verificar conexão e se esta tudo ok com repositorio
+dbt run - faz a carga 
+dbt docs generate - gera a documentacao da base 
+python -m http.server 8000 - monta servidor para abrir documentacao
+dbt docs serve - abre documentacao na porta 8080, porem encontrei erro
+

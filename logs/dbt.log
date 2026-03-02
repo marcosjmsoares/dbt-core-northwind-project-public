@@ -178,3 +178,52 @@ IsADirectoryError: [Errno 21] Is a directory: '/usr/app/northwind/profiles.yml'
 [0m20:57:51.377807 [debug] [MainThread]: Command `dbt debug` failed at 20:57:51.377693 after 0.07 seconds
 [0m20:57:51.378272 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x75d0495fe420>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x75d0495fff20>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x75d04929c110>]}
 [0m20:57:51.378688 [debug] [MainThread]: Flushing usage events
+[0m00:24:03.026357 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000027EE9485EE0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000027EE9485F40>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000027EE9485580>]}
+
+
+============================== 00:24:03.033317 | 2af4b844-5958-4244-aabf-6d475211873b ==============================
+[0m00:24:03.033317 [info ] [MainThread]: Running with dbt=1.8.1
+[0m00:24:03.034270 [debug] [MainThread]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'log_cache_events': 'False', 'write_json': 'True', 'partial_parse': 'True', 'cache_selected_only': 'False', 'profiles_dir': 'C:\\estudos\\python\\workshop_dbt_coree\\aula01_dbt', 'fail_fast': 'False', 'debug': 'False', 'log_path': 'logs', 'warn_error': 'None', 'version_check': 'True', 'use_colors': 'True', 'use_experimental_parser': 'False', 'no_print': 'None', 'quiet': 'False', 'log_format': 'default', 'invocation_command': 'dbt docs generate', 'introspect': 'True', 'static_parser': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'send_anonymous_usage_stats': 'True'}
+[0m00:24:03.036259 [error] [MainThread]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path C:\estudos\python\workshop_dbt_coree\aula01_dbt\dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m00:24:03.038258 [debug] [MainThread]: Command `dbt docs generate` failed at 00:24:03.038258 after 0.13 seconds
+[0m00:24:03.040266 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000027EE93EFF20>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000027EE958DD60>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000027EE92F3DD0>]}
+[0m00:24:03.041319 [debug] [MainThread]: Flushing usage events
+[0m16:19:03.185666 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001BC9F2F3950>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001BCA1EBD280>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001BCA1038E00>]}
+
+
+============================== 16:19:03.206662 | 613676b8-c26e-4f34-8d7d-112bdc21483a ==============================
+[0m16:19:03.206662 [info ] [MainThread]: Running with dbt=1.8.1
+[0m16:19:03.212678 [debug] [MainThread]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'log_cache_events': 'False', 'write_json': 'True', 'partial_parse': 'True', 'cache_selected_only': 'False', 'warn_error': 'None', 'fail_fast': 'False', 'profiles_dir': 'C:\\estudos\\python\\workshop_dbt_coree\\aula01_dbt', 'log_path': 'logs', 'version_check': 'True', 'debug': 'False', 'use_colors': 'True', 'use_experimental_parser': 'False', 'no_print': 'None', 'quiet': 'False', 'log_format': 'default', 'introspect': 'True', 'invocation_command': 'dbt debug', 'static_parser': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'send_anonymous_usage_stats': 'True'}
+[0m16:19:03.233669 [info ] [MainThread]: dbt version: 1.8.1
+[0m16:19:03.238669 [info ] [MainThread]: python version: 3.12.1
+[0m16:19:03.243681 [info ] [MainThread]: python path: C:\estudos\python\workshop_dbt_coree\aula01_dbt\northwind\.venv\Scripts\python.exe
+[0m16:19:03.248670 [info ] [MainThread]: os info: Windows-10-10.0.19044-SP0
+[0m16:19:03.253669 [error] [MainThread]: Encountered an error:
+[Errno 13] Permission denied: 'C:\\estudos\\python\\workshop_dbt_coree\\aula01_dbt\\profiles.yml'
+[0m16:19:03.286668 [error] [MainThread]: Traceback (most recent call last):
+  File "C:\estudos\python\workshop_dbt_coree\aula01_dbt\northwind\.venv\Lib\site-packages\dbt\cli\requires.py", line 138, in wrapper
+    result, success = func(*args, **kwargs)
+                      ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\estudos\python\workshop_dbt_coree\aula01_dbt\northwind\.venv\Lib\site-packages\dbt\cli\requires.py", line 101, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\estudos\python\workshop_dbt_coree\aula01_dbt\northwind\.venv\Lib\site-packages\dbt\cli\main.py", line 405, in debug
+    results = task.run()
+              ^^^^^^^^^^
+  File "C:\estudos\python\workshop_dbt_coree\aula01_dbt\northwind\.venv\Lib\site-packages\dbt\task\debug.py", line 120, in run
+    load_profile_status: SubtaskStatus = self._load_profile()
+                                         ^^^^^^^^^^^^^^^^^^^^
+  File "C:\estudos\python\workshop_dbt_coree\aula01_dbt\northwind\.venv\Lib\site-packages\dbt\task\debug.py", line 201, in _load_profile
+    dbt_common.clients.system.load_file_contents(self.profile_path)
+  File "C:\estudos\python\workshop_dbt_coree\aula01_dbt\northwind\.venv\Lib\site-packages\dbt_common\clients\system.py", line 177, in load_file_contents
+    with open(path, "rb") as handle:
+         ^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: 'C:\\estudos\\python\\workshop_dbt_coree\\aula01_dbt\\profiles.yml'
+
+[0m16:19:03.292678 [debug] [MainThread]: Command `dbt debug` failed at 16:19:03.292678 after 0.28 seconds
+[0m16:19:03.295670 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001BCA1C814C0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001BCA1184530>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001BCA1FC34D0>]}
+[0m16:19:03.298671 [debug] [MainThread]: Flushing usage events

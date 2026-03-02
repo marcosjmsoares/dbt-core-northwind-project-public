@@ -38,9 +38,9 @@ services:
 
   dbt-core:
     container_name: dbt-core
-    build:
-      context: .
-      dockerfile: Dockerfile
+    image: ghcr.io/dbt-labs/dbt-postgres:1.8.1
+    entrypoint: []
+    command: tail -f /dev/null
     environment:
       DBT_PROFILES_DIR: /usr/app/northwind
       DB_HOST_DEV: db
@@ -61,12 +61,13 @@ services:
       DB_THREADS_PROD: 1
       DB_TYPE_PROD: postgres
     volumes:
+      - ./northwind:/usr/app/northwind
       - .:/usr/app
       - ./dbt/target:/usr/app/dbt/target
       #- ./profiles.yml:/usr/app/northwind/profiles.yml
     ports:
-      - 8081:8081
-      - 8080:8080
+      - "8081:8081"
+      - "8080:8080"
     depends_on:
       - db
     networks:

@@ -17,7 +17,11 @@ explorer http://localhost:8000/index.html
 comandos explicados
 dbt debug - verificar conexão e se esta tudo ok com repositorio
 dbt run - faz a carga 
+dbt test - testa o modelo para ver se encontra alguma falha
 dbt docs generate - gera a documentacao da base 
 python -m http.server 8000 - monta servidor para abrir documentacao
 dbt docs serve - abre documentacao na porta 8080, porem encontrei erro
 
+----------------------------------------------------------------------------------------
+
+crucial ter os arquivos dbt_project.yml e profiles.yml.

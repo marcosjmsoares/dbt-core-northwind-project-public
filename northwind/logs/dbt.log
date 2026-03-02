@@ -15899,3 +15899,619 @@ having count(*) > 1
 [0m11:05:28.594996 [debug] [MainThread]: Command `dbt test` succeeded at 11:05:28.594996 after 2.61 seconds
 [0m11:05:28.602994 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000281FA194AA0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000281FA194B90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000281F9C55DC0>]}
 [0m11:05:28.606996 [debug] [MainThread]: Flushing usage events
+[0m14:59:36.846026 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002E468513B90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002E468513D10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002E468CB3020>]}
+
+
+============================== 14:59:36.863544 | dd4063b8-009a-4baa-9ef1-1b66badebed5 ==============================
+[0m14:59:36.863544 [info ] [MainThread]: Running with dbt=1.8.1
+[0m14:59:36.869544 [debug] [MainThread]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'log_cache_events': 'False', 'write_json': 'True', 'partial_parse': 'True', 'cache_selected_only': 'False', 'profiles_dir': 'C:\\estudos\\python\\workshop_dbt_coree\\aula01_dbt\\northwind', 'version_check': 'True', 'warn_error': 'None', 'log_path': 'C:\\estudos\\python\\workshop_dbt_coree\\aula01_dbt\\northwind\\logs', 'fail_fast': 'False', 'debug': 'False', 'use_colors': 'True', 'use_experimental_parser': 'False', 'no_print': 'None', 'quiet': 'False', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'invocation_command': 'dbt test', 'log_format': 'default', 'introspect': 'True', 'target_path': 'None', 'static_parser': 'True', 'send_anonymous_usage_stats': 'True'}
+[0m14:59:37.164659 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'dd4063b8-009a-4baa-9ef1-1b66badebed5', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002E46898BA40>]}
+[0m14:59:37.208781 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'dd4063b8-009a-4baa-9ef1-1b66badebed5', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002E468C83EC0>]}
+[0m14:59:37.220786 [info ] [MainThread]: Registered adapter: postgres=1.8.1
+[0m14:59:37.466277 [debug] [MainThread]: checksum: ebc509fb14e151ea268e89b60fd5abf912ed99129f87516462718fa2f14f4838, vars: {}, profile: , target: , version: 1.8.1
+[0m14:59:38.083729 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m14:59:38.088709 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m14:59:38.120140 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'dd4063b8-009a-4baa-9ef1-1b66badebed5', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002E46908BFE0>]}
+[0m14:59:38.319266 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': 'dd4063b8-009a-4baa-9ef1-1b66badebed5', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002E46A6DAC00>]}
+[0m14:59:38.325266 [info ] [MainThread]: Found 16 models, 11 data tests, 428 macros
+[0m14:59:38.330385 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'dd4063b8-009a-4baa-9ef1-1b66badebed5', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002E46A3F97C0>]}
+[0m14:59:38.335931 [info ] [MainThread]: 
+[0m14:59:38.346679 [debug] [MainThread]: Acquiring new postgres connection 'master'
+[0m14:59:38.357189 [debug] [ThreadPool]: Acquiring new postgres connection 'list_northwind_public_gold'
+[0m14:59:40.136171 [debug] [ThreadPool]: Using postgres connection "list_northwind_public_gold"
+[0m14:59:40.140713 [debug] [ThreadPool]: On list_northwind_public_gold: BEGIN
+[0m14:59:40.144716 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m14:59:40.231353 [debug] [ThreadPool]: SQL status: BEGIN in 0.087 seconds
+[0m14:59:40.241337 [debug] [ThreadPool]: Using postgres connection "list_northwind_public_gold"
+[0m14:59:40.249888 [debug] [ThreadPool]: On list_northwind_public_gold: /* {"app": "dbt", "dbt_version": "1.8.1", "profile_name": "northwind", "target_name": "dev", "connection_name": "list_northwind_public_gold"} */
+select
+      'northwind' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'public_gold'
+    union all
+    select
+      'northwind' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'public_gold'
+    union all
+    select
+      'northwind' as database,
+      matviewname as name,
+      schemaname as schema,
+      'materialized_view' as type
+    from pg_matviews
+    where schemaname ilike 'public_gold'
+  
+[0m14:59:40.296889 [debug] [ThreadPool]: SQL status: SELECT 8 in 0.037 seconds
+[0m14:59:40.307888 [debug] [ThreadPool]: On list_northwind_public_gold: ROLLBACK
+[0m14:59:40.318890 [debug] [ThreadPool]: On list_northwind_public_gold: Close
+[0m14:59:40.329893 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_northwind_public_gold, now list_northwind_public)
+[0m14:59:40.344895 [debug] [ThreadPool]: Using postgres connection "list_northwind_public"
+[0m14:59:40.353952 [debug] [ThreadPool]: On list_northwind_public: BEGIN
+[0m14:59:40.363223 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m14:59:40.414960 [debug] [ThreadPool]: SQL status: BEGIN in 0.052 seconds
+[0m14:59:40.423959 [debug] [ThreadPool]: Using postgres connection "list_northwind_public"
+[0m14:59:40.432958 [debug] [ThreadPool]: On list_northwind_public: /* {"app": "dbt", "dbt_version": "1.8.1", "profile_name": "northwind", "target_name": "dev", "connection_name": "list_northwind_public"} */
+select
+      'northwind' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'public'
+    union all
+    select
+      'northwind' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'public'
+    union all
+    select
+      'northwind' as database,
+      matviewname as name,
+      schemaname as schema,
+      'materialized_view' as type
+    from pg_matviews
+    where schemaname ilike 'public'
+  
+[0m14:59:40.446611 [debug] [ThreadPool]: SQL status: SELECT 29 in 0.006 seconds
+[0m14:59:40.457897 [debug] [ThreadPool]: On list_northwind_public: ROLLBACK
+[0m14:59:40.467420 [debug] [ThreadPool]: On list_northwind_public: Close
+[0m14:59:40.492622 [debug] [MainThread]: Using postgres connection "master"
+[0m14:59:40.502914 [debug] [MainThread]: On master: BEGIN
+[0m14:59:40.512918 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m14:59:40.558785 [debug] [MainThread]: SQL status: BEGIN in 0.046 seconds
+[0m14:59:40.564785 [debug] [MainThread]: Using postgres connection "master"
+[0m14:59:40.571786 [debug] [MainThread]: On master: /* {"app": "dbt", "dbt_version": "1.8.1", "profile_name": "northwind", "target_name": "dev", "connection_name": "master"} */
+with relation as (
+        select
+            pg_rewrite.ev_class as class,
+            pg_rewrite.oid as id
+        from pg_rewrite
+    ),
+    class as (
+        select
+            oid as id,
+            relname as name,
+            relnamespace as schema,
+            relkind as kind
+        from pg_class
+    ),
+    dependency as (
+        select distinct
+            pg_depend.objid as id,
+            pg_depend.refobjid as ref
+        from pg_depend
+    ),
+    schema as (
+        select
+            pg_namespace.oid as id,
+            pg_namespace.nspname as name
+        from pg_namespace
+        where nspname != 'information_schema' and nspname not like 'pg\_%'
+    ),
+    referenced as (
+        select
+            relation.id AS id,
+            referenced_class.name ,
+            referenced_class.schema ,
+            referenced_class.kind
+        from relation
+        join class as referenced_class on relation.class=referenced_class.id
+        where referenced_class.kind in ('r', 'v', 'm')
+    ),
+    relationships as (
+        select
+            referenced.name as referenced_name,
+            referenced.schema as referenced_schema_id,
+            dependent_class.name as dependent_name,
+            dependent_class.schema as dependent_schema_id,
+            referenced.kind as kind
+        from referenced
+        join dependency on referenced.id=dependency.id
+        join class as dependent_class on dependency.ref=dependent_class.id
+        where
+            (referenced.name != dependent_class.name or
+             referenced.schema != dependent_class.schema)
+    )
+
+    select
+        referenced_schema.name as referenced_schema,
+        relationships.referenced_name as referenced_name,
+        dependent_schema.name as dependent_schema,
+        relationships.dependent_name as dependent_name
+    from relationships
+    join schema as dependent_schema on relationships.dependent_schema_id=dependent_schema.id
+    join schema as referenced_schema on relationships.referenced_schema_id=referenced_schema.id
+    group by referenced_schema, referenced_name, dependent_schema, dependent_name
+    order by referenced_schema, referenced_name, dependent_schema, dependent_name;
+[0m14:59:40.633267 [debug] [MainThread]: SQL status: SELECT 26 in 0.054 seconds
+[0m14:59:40.649268 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'dd4063b8-009a-4baa-9ef1-1b66badebed5', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002E4666E5EE0>]}
+[0m14:59:40.656977 [debug] [MainThread]: On master: ROLLBACK
+[0m14:59:40.665756 [debug] [MainThread]: Using postgres connection "master"
+[0m14:59:40.673208 [debug] [MainThread]: On master: BEGIN
+[0m14:59:40.683032 [debug] [MainThread]: SQL status: BEGIN in 0.003 seconds
+[0m14:59:40.691028 [debug] [MainThread]: On master: COMMIT
+[0m14:59:40.698030 [debug] [MainThread]: Using postgres connection "master"
+[0m14:59:40.705031 [debug] [MainThread]: On master: COMMIT
+[0m14:59:40.715214 [debug] [MainThread]: SQL status: COMMIT in 0.003 seconds
+[0m14:59:40.722211 [debug] [MainThread]: On master: Close
+[0m14:59:40.730231 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m14:59:40.737751 [info ] [MainThread]: 
+[0m14:59:40.757759 [debug] [Thread-1 (]: Began running node test.northwind.not_null_stg_customers_company_name.2351098ab7
+[0m14:59:40.764330 [info ] [Thread-1 (]: 1 of 11 START test not_null_stg_customers_company_name ......................... [RUN]
+[0m14:59:40.773330 [debug] [Thread-1 (]: Acquiring new postgres connection 'test.northwind.not_null_stg_customers_company_name.2351098ab7'
+[0m14:59:40.780007 [debug] [Thread-1 (]: Began compiling node test.northwind.not_null_stg_customers_company_name.2351098ab7
+[0m14:59:40.802617 [debug] [Thread-1 (]: Writing injected SQL for node "test.northwind.not_null_stg_customers_company_name.2351098ab7"
+[0m14:59:40.807292 [debug] [Thread-1 (]: Began executing node test.northwind.not_null_stg_customers_company_name.2351098ab7
+[0m14:59:40.821287 [debug] [Thread-1 (]: Writing runtime sql for node "test.northwind.not_null_stg_customers_company_name.2351098ab7"
+[0m14:59:40.827534 [debug] [Thread-1 (]: Using postgres connection "test.northwind.not_null_stg_customers_company_name.2351098ab7"
+[0m14:59:40.830531 [debug] [Thread-1 (]: On test.northwind.not_null_stg_customers_company_name.2351098ab7: BEGIN
+[0m14:59:40.834533 [debug] [Thread-1 (]: Opening a new connection, currently in state init
+[0m14:59:40.869681 [debug] [Thread-1 (]: SQL status: BEGIN in 0.035 seconds
+[0m14:59:40.878682 [debug] [Thread-1 (]: Using postgres connection "test.northwind.not_null_stg_customers_company_name.2351098ab7"
+[0m14:59:40.886683 [debug] [Thread-1 (]: On test.northwind.not_null_stg_customers_company_name.2351098ab7: /* {"app": "dbt", "dbt_version": "1.8.1", "profile_name": "northwind", "target_name": "dev", "node_id": "test.northwind.not_null_stg_customers_company_name.2351098ab7"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select company_name
+from "northwind"."public"."stg_customers"
+where company_name is null
+
+
+
+      
+    ) dbt_internal_test
+[0m14:59:40.908803 [debug] [Thread-1 (]: SQL status: SELECT 1 in 0.014 seconds
+[0m14:59:40.927491 [debug] [Thread-1 (]: On test.northwind.not_null_stg_customers_company_name.2351098ab7: ROLLBACK
+[0m14:59:40.937697 [debug] [Thread-1 (]: On test.northwind.not_null_stg_customers_company_name.2351098ab7: Close
+[0m14:59:40.947176 [info ] [Thread-1 (]: 1 of 11 PASS not_null_stg_customers_company_name ............................... [[32mPASS[0m in 0.17s]
+[0m14:59:40.957955 [debug] [Thread-1 (]: Finished running node test.northwind.not_null_stg_customers_company_name.2351098ab7
+[0m14:59:40.967902 [debug] [Thread-1 (]: Began running node test.northwind.not_null_stg_customers_customer_id.e2cfb1f9aa
+[0m14:59:40.976904 [info ] [Thread-1 (]: 2 of 11 START test not_null_stg_customers_customer_id .......................... [RUN]
+[0m14:59:40.986607 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.northwind.not_null_stg_customers_company_name.2351098ab7, now test.northwind.not_null_stg_customers_customer_id.e2cfb1f9aa)
+[0m14:59:40.994429 [debug] [Thread-1 (]: Began compiling node test.northwind.not_null_stg_customers_customer_id.e2cfb1f9aa
+[0m14:59:41.006323 [debug] [Thread-1 (]: Writing injected SQL for node "test.northwind.not_null_stg_customers_customer_id.e2cfb1f9aa"
+[0m14:59:41.012905 [debug] [Thread-1 (]: Began executing node test.northwind.not_null_stg_customers_customer_id.e2cfb1f9aa
+[0m14:59:41.022127 [debug] [Thread-1 (]: Writing runtime sql for node "test.northwind.not_null_stg_customers_customer_id.e2cfb1f9aa"
+[0m14:59:41.026901 [debug] [Thread-1 (]: Using postgres connection "test.northwind.not_null_stg_customers_customer_id.e2cfb1f9aa"
+[0m14:59:41.030901 [debug] [Thread-1 (]: On test.northwind.not_null_stg_customers_customer_id.e2cfb1f9aa: BEGIN
+[0m14:59:41.035412 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m14:59:41.069386 [debug] [Thread-1 (]: SQL status: BEGIN in 0.034 seconds
+[0m14:59:41.076383 [debug] [Thread-1 (]: Using postgres connection "test.northwind.not_null_stg_customers_customer_id.e2cfb1f9aa"
+[0m14:59:41.082384 [debug] [Thread-1 (]: On test.northwind.not_null_stg_customers_customer_id.e2cfb1f9aa: /* {"app": "dbt", "dbt_version": "1.8.1", "profile_name": "northwind", "target_name": "dev", "node_id": "test.northwind.not_null_stg_customers_customer_id.e2cfb1f9aa"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select customer_id
+from "northwind"."public"."stg_customers"
+where customer_id is null
+
+
+
+      
+    ) dbt_internal_test
+[0m14:59:41.091740 [debug] [Thread-1 (]: SQL status: SELECT 1 in 0.003 seconds
+[0m14:59:41.099423 [debug] [Thread-1 (]: On test.northwind.not_null_stg_customers_customer_id.e2cfb1f9aa: ROLLBACK
+[0m14:59:41.110518 [debug] [Thread-1 (]: On test.northwind.not_null_stg_customers_customer_id.e2cfb1f9aa: Close
+[0m14:59:41.118047 [info ] [Thread-1 (]: 2 of 11 PASS not_null_stg_customers_customer_id ................................ [[32mPASS[0m in 0.13s]
+[0m14:59:41.128394 [debug] [Thread-1 (]: Finished running node test.northwind.not_null_stg_customers_customer_id.e2cfb1f9aa
+[0m14:59:41.134328 [debug] [Thread-1 (]: Began running node test.northwind.not_null_stg_order_details_order_id.c4b83821af
+[0m14:59:41.141328 [info ] [Thread-1 (]: 3 of 11 START test not_null_stg_order_details_order_id ......................... [RUN]
+[0m14:59:41.148964 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.northwind.not_null_stg_customers_customer_id.e2cfb1f9aa, now test.northwind.not_null_stg_order_details_order_id.c4b83821af)
+[0m14:59:41.155956 [debug] [Thread-1 (]: Began compiling node test.northwind.not_null_stg_order_details_order_id.c4b83821af
+[0m14:59:41.165959 [debug] [Thread-1 (]: Writing injected SQL for node "test.northwind.not_null_stg_order_details_order_id.c4b83821af"
+[0m14:59:41.174957 [debug] [Thread-1 (]: Began executing node test.northwind.not_null_stg_order_details_order_id.c4b83821af
+[0m14:59:41.182959 [debug] [Thread-1 (]: Writing runtime sql for node "test.northwind.not_null_stg_order_details_order_id.c4b83821af"
+[0m14:59:41.189959 [debug] [Thread-1 (]: Using postgres connection "test.northwind.not_null_stg_order_details_order_id.c4b83821af"
+[0m14:59:41.194959 [debug] [Thread-1 (]: On test.northwind.not_null_stg_order_details_order_id.c4b83821af: BEGIN
+[0m14:59:41.199958 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m14:59:41.244727 [debug] [Thread-1 (]: SQL status: BEGIN in 0.044 seconds
+[0m14:59:41.252625 [debug] [Thread-1 (]: Using postgres connection "test.northwind.not_null_stg_order_details_order_id.c4b83821af"
+[0m14:59:41.260633 [debug] [Thread-1 (]: On test.northwind.not_null_stg_order_details_order_id.c4b83821af: /* {"app": "dbt", "dbt_version": "1.8.1", "profile_name": "northwind", "target_name": "dev", "node_id": "test.northwind.not_null_stg_order_details_order_id.c4b83821af"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select order_id
+from "northwind"."public"."stg_order_details"
+where order_id is null
+
+
+
+      
+    ) dbt_internal_test
+[0m14:59:41.275407 [debug] [Thread-1 (]: SQL status: SELECT 1 in 0.006 seconds
+[0m14:59:41.287573 [debug] [Thread-1 (]: On test.northwind.not_null_stg_order_details_order_id.c4b83821af: ROLLBACK
+[0m14:59:41.297816 [debug] [Thread-1 (]: On test.northwind.not_null_stg_order_details_order_id.c4b83821af: Close
+[0m14:59:41.307828 [info ] [Thread-1 (]: 3 of 11 PASS not_null_stg_order_details_order_id ............................... [[32mPASS[0m in 0.16s]
+[0m14:59:41.316937 [debug] [Thread-1 (]: Finished running node test.northwind.not_null_stg_order_details_order_id.c4b83821af
+[0m14:59:41.327939 [debug] [Thread-1 (]: Began running node test.northwind.not_null_stg_order_details_product_id.817da0fb10
+[0m14:59:41.334938 [info ] [Thread-1 (]: 4 of 11 START test not_null_stg_order_details_product_id ....................... [RUN]
+[0m14:59:41.340939 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.northwind.not_null_stg_order_details_order_id.c4b83821af, now test.northwind.not_null_stg_order_details_product_id.817da0fb10)
+[0m14:59:41.346938 [debug] [Thread-1 (]: Began compiling node test.northwind.not_null_stg_order_details_product_id.817da0fb10
+[0m14:59:41.356952 [debug] [Thread-1 (]: Writing injected SQL for node "test.northwind.not_null_stg_order_details_product_id.817da0fb10"
+[0m14:59:41.362939 [debug] [Thread-1 (]: Began executing node test.northwind.not_null_stg_order_details_product_id.817da0fb10
+[0m14:59:41.370121 [debug] [Thread-1 (]: Writing runtime sql for node "test.northwind.not_null_stg_order_details_product_id.817da0fb10"
+[0m14:59:41.376122 [debug] [Thread-1 (]: Using postgres connection "test.northwind.not_null_stg_order_details_product_id.817da0fb10"
+[0m14:59:41.380714 [debug] [Thread-1 (]: On test.northwind.not_null_stg_order_details_product_id.817da0fb10: BEGIN
+[0m14:59:41.384720 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m14:59:41.430214 [debug] [Thread-1 (]: SQL status: BEGIN in 0.046 seconds
+[0m14:59:41.440212 [debug] [Thread-1 (]: Using postgres connection "test.northwind.not_null_stg_order_details_product_id.817da0fb10"
+[0m14:59:41.449211 [debug] [Thread-1 (]: On test.northwind.not_null_stg_order_details_product_id.817da0fb10: /* {"app": "dbt", "dbt_version": "1.8.1", "profile_name": "northwind", "target_name": "dev", "node_id": "test.northwind.not_null_stg_order_details_product_id.817da0fb10"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select product_id
+from "northwind"."public"."stg_order_details"
+where product_id is null
+
+
+
+      
+    ) dbt_internal_test
+[0m14:59:41.465630 [debug] [Thread-1 (]: SQL status: SELECT 1 in 0.008 seconds
+[0m14:59:41.478633 [debug] [Thread-1 (]: On test.northwind.not_null_stg_order_details_product_id.817da0fb10: ROLLBACK
+[0m14:59:41.489926 [debug] [Thread-1 (]: On test.northwind.not_null_stg_order_details_product_id.817da0fb10: Close
+[0m14:59:41.499647 [info ] [Thread-1 (]: 4 of 11 PASS not_null_stg_order_details_product_id ............................. [[32mPASS[0m in 0.16s]
+[0m14:59:41.511723 [debug] [Thread-1 (]: Finished running node test.northwind.not_null_stg_order_details_product_id.817da0fb10
+[0m14:59:41.518734 [debug] [Thread-1 (]: Began running node test.northwind.not_null_stg_order_details_quantity.4cb9db84bb
+[0m14:59:41.527723 [info ] [Thread-1 (]: 5 of 11 START test not_null_stg_order_details_quantity ......................... [RUN]
+[0m14:59:41.534370 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.northwind.not_null_stg_order_details_product_id.817da0fb10, now test.northwind.not_null_stg_order_details_quantity.4cb9db84bb)
+[0m14:59:41.541370 [debug] [Thread-1 (]: Began compiling node test.northwind.not_null_stg_order_details_quantity.4cb9db84bb
+[0m14:59:41.550062 [debug] [Thread-1 (]: Writing injected SQL for node "test.northwind.not_null_stg_order_details_quantity.4cb9db84bb"
+[0m14:59:41.558067 [debug] [Thread-1 (]: Began executing node test.northwind.not_null_stg_order_details_quantity.4cb9db84bb
+[0m14:59:41.568737 [debug] [Thread-1 (]: Writing runtime sql for node "test.northwind.not_null_stg_order_details_quantity.4cb9db84bb"
+[0m14:59:41.574738 [debug] [Thread-1 (]: Using postgres connection "test.northwind.not_null_stg_order_details_quantity.4cb9db84bb"
+[0m14:59:41.579737 [debug] [Thread-1 (]: On test.northwind.not_null_stg_order_details_quantity.4cb9db84bb: BEGIN
+[0m14:59:41.584737 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m14:59:41.633742 [debug] [Thread-1 (]: SQL status: BEGIN in 0.049 seconds
+[0m14:59:41.642743 [debug] [Thread-1 (]: Using postgres connection "test.northwind.not_null_stg_order_details_quantity.4cb9db84bb"
+[0m14:59:41.651742 [debug] [Thread-1 (]: On test.northwind.not_null_stg_order_details_quantity.4cb9db84bb: /* {"app": "dbt", "dbt_version": "1.8.1", "profile_name": "northwind", "target_name": "dev", "node_id": "test.northwind.not_null_stg_order_details_quantity.4cb9db84bb"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select quantity
+from "northwind"."public"."stg_order_details"
+where quantity is null
+
+
+
+      
+    ) dbt_internal_test
+[0m14:59:41.666633 [debug] [Thread-1 (]: SQL status: SELECT 1 in 0.006 seconds
+[0m14:59:41.676631 [debug] [Thread-1 (]: On test.northwind.not_null_stg_order_details_quantity.4cb9db84bb: ROLLBACK
+[0m14:59:41.686791 [debug] [Thread-1 (]: On test.northwind.not_null_stg_order_details_quantity.4cb9db84bb: Close
+[0m14:59:41.695674 [info ] [Thread-1 (]: 5 of 11 PASS not_null_stg_order_details_quantity ............................... [[32mPASS[0m in 0.16s]
+[0m14:59:41.707178 [debug] [Thread-1 (]: Finished running node test.northwind.not_null_stg_order_details_quantity.4cb9db84bb
+[0m14:59:41.717174 [debug] [Thread-1 (]: Began running node test.northwind.not_null_stg_order_details_unit_price.f89e24517e
+[0m14:59:41.725175 [info ] [Thread-1 (]: 6 of 11 START test not_null_stg_order_details_unit_price ....................... [RUN]
+[0m14:59:41.734174 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.northwind.not_null_stg_order_details_quantity.4cb9db84bb, now test.northwind.not_null_stg_order_details_unit_price.f89e24517e)
+[0m14:59:41.742779 [debug] [Thread-1 (]: Began compiling node test.northwind.not_null_stg_order_details_unit_price.f89e24517e
+[0m14:59:41.757381 [debug] [Thread-1 (]: Writing injected SQL for node "test.northwind.not_null_stg_order_details_unit_price.f89e24517e"
+[0m14:59:41.765383 [debug] [Thread-1 (]: Began executing node test.northwind.not_null_stg_order_details_unit_price.f89e24517e
+[0m14:59:41.773137 [debug] [Thread-1 (]: Writing runtime sql for node "test.northwind.not_null_stg_order_details_unit_price.f89e24517e"
+[0m14:59:41.777136 [debug] [Thread-1 (]: Using postgres connection "test.northwind.not_null_stg_order_details_unit_price.f89e24517e"
+[0m14:59:41.782191 [debug] [Thread-1 (]: On test.northwind.not_null_stg_order_details_unit_price.f89e24517e: BEGIN
+[0m14:59:41.785702 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m14:59:41.840927 [debug] [Thread-1 (]: SQL status: BEGIN in 0.054 seconds
+[0m14:59:41.848926 [debug] [Thread-1 (]: Using postgres connection "test.northwind.not_null_stg_order_details_unit_price.f89e24517e"
+[0m14:59:41.854926 [debug] [Thread-1 (]: On test.northwind.not_null_stg_order_details_unit_price.f89e24517e: /* {"app": "dbt", "dbt_version": "1.8.1", "profile_name": "northwind", "target_name": "dev", "node_id": "test.northwind.not_null_stg_order_details_unit_price.f89e24517e"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select unit_price
+from "northwind"."public"."stg_order_details"
+where unit_price is null
+
+
+
+      
+    ) dbt_internal_test
+[0m14:59:41.869043 [debug] [Thread-1 (]: SQL status: SELECT 1 in 0.005 seconds
+[0m14:59:41.877729 [debug] [Thread-1 (]: On test.northwind.not_null_stg_order_details_unit_price.f89e24517e: ROLLBACK
+[0m14:59:41.885159 [debug] [Thread-1 (]: On test.northwind.not_null_stg_order_details_unit_price.f89e24517e: Close
+[0m14:59:41.890677 [info ] [Thread-1 (]: 6 of 11 PASS not_null_stg_order_details_unit_price ............................. [[32mPASS[0m in 0.16s]
+[0m14:59:41.898676 [debug] [Thread-1 (]: Finished running node test.northwind.not_null_stg_order_details_unit_price.f89e24517e
+[0m14:59:41.903677 [debug] [Thread-1 (]: Began running node test.northwind.not_null_stg_orders_customer_id.af79d5e4b5
+[0m14:59:41.912680 [info ] [Thread-1 (]: 7 of 11 START test not_null_stg_orders_customer_id ............................. [RUN]
+[0m14:59:41.917677 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.northwind.not_null_stg_order_details_unit_price.f89e24517e, now test.northwind.not_null_stg_orders_customer_id.af79d5e4b5)
+[0m14:59:41.924258 [debug] [Thread-1 (]: Began compiling node test.northwind.not_null_stg_orders_customer_id.af79d5e4b5
+[0m14:59:41.934259 [debug] [Thread-1 (]: Writing injected SQL for node "test.northwind.not_null_stg_orders_customer_id.af79d5e4b5"
+[0m14:59:41.943258 [debug] [Thread-1 (]: Began executing node test.northwind.not_null_stg_orders_customer_id.af79d5e4b5
+[0m14:59:41.951258 [debug] [Thread-1 (]: Writing runtime sql for node "test.northwind.not_null_stg_orders_customer_id.af79d5e4b5"
+[0m14:59:41.957045 [debug] [Thread-1 (]: Using postgres connection "test.northwind.not_null_stg_orders_customer_id.af79d5e4b5"
+[0m14:59:41.961039 [debug] [Thread-1 (]: On test.northwind.not_null_stg_orders_customer_id.af79d5e4b5: BEGIN
+[0m14:59:41.965035 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m14:59:41.999276 [debug] [Thread-1 (]: SQL status: BEGIN in 0.033 seconds
+[0m14:59:42.005823 [debug] [Thread-1 (]: Using postgres connection "test.northwind.not_null_stg_orders_customer_id.af79d5e4b5"
+[0m14:59:42.011823 [debug] [Thread-1 (]: On test.northwind.not_null_stg_orders_customer_id.af79d5e4b5: /* {"app": "dbt", "dbt_version": "1.8.1", "profile_name": "northwind", "target_name": "dev", "node_id": "test.northwind.not_null_stg_orders_customer_id.af79d5e4b5"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select customer_id
+from "northwind"."public"."stg_orders"
+where customer_id is null
+
+
+
+      
+    ) dbt_internal_test
+[0m14:59:42.024961 [debug] [Thread-1 (]: SQL status: SELECT 1 in 0.006 seconds
+[0m14:59:42.033927 [debug] [Thread-1 (]: On test.northwind.not_null_stg_orders_customer_id.af79d5e4b5: ROLLBACK
+[0m14:59:42.045174 [debug] [Thread-1 (]: On test.northwind.not_null_stg_orders_customer_id.af79d5e4b5: Close
+[0m14:59:42.052893 [info ] [Thread-1 (]: 7 of 11 PASS not_null_stg_orders_customer_id ................................... [[32mPASS[0m in 0.13s]
+[0m14:59:42.059958 [debug] [Thread-1 (]: Finished running node test.northwind.not_null_stg_orders_customer_id.af79d5e4b5
+[0m14:59:42.067963 [debug] [Thread-1 (]: Began running node test.northwind.not_null_stg_orders_order_id.81cfe2fe64
+[0m14:59:42.072962 [info ] [Thread-1 (]: 8 of 11 START test not_null_stg_orders_order_id ................................ [RUN]
+[0m14:59:42.079572 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.northwind.not_null_stg_orders_customer_id.af79d5e4b5, now test.northwind.not_null_stg_orders_order_id.81cfe2fe64)
+[0m14:59:42.084572 [debug] [Thread-1 (]: Began compiling node test.northwind.not_null_stg_orders_order_id.81cfe2fe64
+[0m14:59:42.092223 [debug] [Thread-1 (]: Writing injected SQL for node "test.northwind.not_null_stg_orders_order_id.81cfe2fe64"
+[0m14:59:42.097737 [debug] [Thread-1 (]: Began executing node test.northwind.not_null_stg_orders_order_id.81cfe2fe64
+[0m14:59:42.106753 [debug] [Thread-1 (]: Writing runtime sql for node "test.northwind.not_null_stg_orders_order_id.81cfe2fe64"
+[0m14:59:42.111475 [debug] [Thread-1 (]: Using postgres connection "test.northwind.not_null_stg_orders_order_id.81cfe2fe64"
+[0m14:59:42.116475 [debug] [Thread-1 (]: On test.northwind.not_null_stg_orders_order_id.81cfe2fe64: BEGIN
+[0m14:59:42.120475 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m14:59:42.156162 [debug] [Thread-1 (]: SQL status: BEGIN in 0.035 seconds
+[0m14:59:42.164160 [debug] [Thread-1 (]: Using postgres connection "test.northwind.not_null_stg_orders_order_id.81cfe2fe64"
+[0m14:59:42.173163 [debug] [Thread-1 (]: On test.northwind.not_null_stg_orders_order_id.81cfe2fe64: /* {"app": "dbt", "dbt_version": "1.8.1", "profile_name": "northwind", "target_name": "dev", "node_id": "test.northwind.not_null_stg_orders_order_id.81cfe2fe64"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select order_id
+from "northwind"."public"."stg_orders"
+where order_id is null
+
+
+
+      
+    ) dbt_internal_test
+[0m14:59:42.188346 [debug] [Thread-1 (]: SQL status: SELECT 1 in 0.006 seconds
+[0m14:59:42.200184 [debug] [Thread-1 (]: On test.northwind.not_null_stg_orders_order_id.81cfe2fe64: ROLLBACK
+[0m14:59:42.211093 [debug] [Thread-1 (]: On test.northwind.not_null_stg_orders_order_id.81cfe2fe64: Close
+[0m14:59:42.219668 [info ] [Thread-1 (]: 8 of 11 PASS not_null_stg_orders_order_id ...................................... [[32mPASS[0m in 0.14s]
+[0m14:59:42.228354 [debug] [Thread-1 (]: Finished running node test.northwind.not_null_stg_orders_order_id.81cfe2fe64
+[0m14:59:42.236972 [debug] [Thread-1 (]: Began running node test.northwind.relationships_stg_orders_customer_id__customer_id__ref_stg_customers_.430bf21500
+[0m14:59:42.242974 [info ] [Thread-1 (]: 9 of 11 START test relationships_stg_orders_customer_id__customer_id__ref_stg_customers_  [RUN]
+[0m14:59:42.249677 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.northwind.not_null_stg_orders_order_id.81cfe2fe64, now test.northwind.relationships_stg_orders_customer_id__customer_id__ref_stg_customers_.430bf21500)
+[0m14:59:42.256681 [debug] [Thread-1 (]: Began compiling node test.northwind.relationships_stg_orders_customer_id__customer_id__ref_stg_customers_.430bf21500
+[0m14:59:42.270360 [debug] [Thread-1 (]: Writing injected SQL for node "test.northwind.relationships_stg_orders_customer_id__customer_id__ref_stg_customers_.430bf21500"
+[0m14:59:42.276357 [debug] [Thread-1 (]: Began executing node test.northwind.relationships_stg_orders_customer_id__customer_id__ref_stg_customers_.430bf21500
+[0m14:59:42.283010 [debug] [Thread-1 (]: Writing runtime sql for node "test.northwind.relationships_stg_orders_customer_id__customer_id__ref_stg_customers_.430bf21500"
+[0m14:59:42.287015 [debug] [Thread-1 (]: Using postgres connection "test.northwind.relationships_stg_orders_customer_id__customer_id__ref_stg_customers_.430bf21500"
+[0m14:59:42.290996 [debug] [Thread-1 (]: On test.northwind.relationships_stg_orders_customer_id__customer_id__ref_stg_customers_.430bf21500: BEGIN
+[0m14:59:42.295562 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m14:59:42.346087 [debug] [Thread-1 (]: SQL status: BEGIN in 0.051 seconds
+[0m14:59:42.355083 [debug] [Thread-1 (]: Using postgres connection "test.northwind.relationships_stg_orders_customer_id__customer_id__ref_stg_customers_.430bf21500"
+[0m14:59:42.365632 [debug] [Thread-1 (]: On test.northwind.relationships_stg_orders_customer_id__customer_id__ref_stg_customers_.430bf21500: /* {"app": "dbt", "dbt_version": "1.8.1", "profile_name": "northwind", "target_name": "dev", "node_id": "test.northwind.relationships_stg_orders_customer_id__customer_id__ref_stg_customers_.430bf21500"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+with child as (
+    select customer_id as from_field
+    from "northwind"."public"."stg_orders"
+    where customer_id is not null
+),
+
+parent as (
+    select customer_id as to_field
+    from "northwind"."public"."stg_customers"
+)
+
+select
+    from_field
+
+from child
+left join parent
+    on child.from_field = parent.to_field
+
+where parent.to_field is null
+
+
+
+      
+    ) dbt_internal_test
+[0m14:59:42.381620 [debug] [Thread-1 (]: SQL status: SELECT 1 in 0.008 seconds
+[0m14:59:42.392623 [debug] [Thread-1 (]: On test.northwind.relationships_stg_orders_customer_id__customer_id__ref_stg_customers_.430bf21500: ROLLBACK
+[0m14:59:42.405245 [debug] [Thread-1 (]: On test.northwind.relationships_stg_orders_customer_id__customer_id__ref_stg_customers_.430bf21500: Close
+[0m14:59:42.418548 [info ] [Thread-1 (]: 9 of 11 PASS relationships_stg_orders_customer_id__customer_id__ref_stg_customers_  [[32mPASS[0m in 0.17s]
+[0m14:59:42.441870 [debug] [Thread-1 (]: Finished running node test.northwind.relationships_stg_orders_customer_id__customer_id__ref_stg_customers_.430bf21500
+[0m14:59:42.464048 [debug] [Thread-1 (]: Began running node test.northwind.unique_stg_customers_customer_id.c7614daada
+[0m14:59:42.529367 [info ] [Thread-1 (]: 10 of 11 START test unique_stg_customers_customer_id ........................... [RUN]
+[0m14:59:42.611078 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.northwind.relationships_stg_orders_customer_id__customer_id__ref_stg_customers_.430bf21500, now test.northwind.unique_stg_customers_customer_id.c7614daada)
+[0m14:59:42.645843 [debug] [Thread-1 (]: Began compiling node test.northwind.unique_stg_customers_customer_id.c7614daada
+[0m14:59:42.662845 [debug] [Thread-1 (]: Writing injected SQL for node "test.northwind.unique_stg_customers_customer_id.c7614daada"
+[0m14:59:42.670977 [debug] [Thread-1 (]: Began executing node test.northwind.unique_stg_customers_customer_id.c7614daada
+[0m14:59:42.681433 [debug] [Thread-1 (]: Writing runtime sql for node "test.northwind.unique_stg_customers_customer_id.c7614daada"
+[0m14:59:42.689628 [debug] [Thread-1 (]: Using postgres connection "test.northwind.unique_stg_customers_customer_id.c7614daada"
+[0m14:59:42.697599 [debug] [Thread-1 (]: On test.northwind.unique_stg_customers_customer_id.c7614daada: BEGIN
+[0m14:59:42.704601 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m14:59:42.772903 [debug] [Thread-1 (]: SQL status: BEGIN in 0.068 seconds
+[0m14:59:42.780905 [debug] [Thread-1 (]: Using postgres connection "test.northwind.unique_stg_customers_customer_id.c7614daada"
+[0m14:59:42.788794 [debug] [Thread-1 (]: On test.northwind.unique_stg_customers_customer_id.c7614daada: /* {"app": "dbt", "dbt_version": "1.8.1", "profile_name": "northwind", "target_name": "dev", "node_id": "test.northwind.unique_stg_customers_customer_id.c7614daada"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+select
+    customer_id as unique_field,
+    count(*) as n_records
+
+from "northwind"."public"."stg_customers"
+where customer_id is not null
+group by customer_id
+having count(*) > 1
+
+
+
+      
+    ) dbt_internal_test
+[0m14:59:42.800235 [debug] [Thread-1 (]: SQL status: SELECT 1 in 0.004 seconds
+[0m14:59:42.809239 [debug] [Thread-1 (]: On test.northwind.unique_stg_customers_customer_id.c7614daada: ROLLBACK
+[0m14:59:42.819729 [debug] [Thread-1 (]: On test.northwind.unique_stg_customers_customer_id.c7614daada: Close
+[0m14:59:42.826730 [info ] [Thread-1 (]: 10 of 11 PASS unique_stg_customers_customer_id ................................. [[32mPASS[0m in 0.22s]
+[0m14:59:42.836728 [debug] [Thread-1 (]: Finished running node test.northwind.unique_stg_customers_customer_id.c7614daada
+[0m14:59:42.844860 [debug] [Thread-1 (]: Began running node test.northwind.unique_stg_orders_order_id.e3b841c71a
+[0m14:59:42.852862 [info ] [Thread-1 (]: 11 of 11 START test unique_stg_orders_order_id ................................. [RUN]
+[0m14:59:42.862694 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.northwind.unique_stg_customers_customer_id.c7614daada, now test.northwind.unique_stg_orders_order_id.e3b841c71a)
+[0m14:59:42.870695 [debug] [Thread-1 (]: Began compiling node test.northwind.unique_stg_orders_order_id.e3b841c71a
+[0m14:59:42.886602 [debug] [Thread-1 (]: Writing injected SQL for node "test.northwind.unique_stg_orders_order_id.e3b841c71a"
+[0m14:59:42.896599 [debug] [Thread-1 (]: Began executing node test.northwind.unique_stg_orders_order_id.e3b841c71a
+[0m14:59:42.908603 [debug] [Thread-1 (]: Writing runtime sql for node "test.northwind.unique_stg_orders_order_id.e3b841c71a"
+[0m14:59:42.917605 [debug] [Thread-1 (]: Using postgres connection "test.northwind.unique_stg_orders_order_id.e3b841c71a"
+[0m14:59:42.924603 [debug] [Thread-1 (]: On test.northwind.unique_stg_orders_order_id.e3b841c71a: BEGIN
+[0m14:59:42.932603 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m14:59:42.964610 [debug] [Thread-1 (]: SQL status: BEGIN in 0.032 seconds
+[0m14:59:42.970609 [debug] [Thread-1 (]: Using postgres connection "test.northwind.unique_stg_orders_order_id.e3b841c71a"
+[0m14:59:42.976366 [debug] [Thread-1 (]: On test.northwind.unique_stg_orders_order_id.e3b841c71a: /* {"app": "dbt", "dbt_version": "1.8.1", "profile_name": "northwind", "target_name": "dev", "node_id": "test.northwind.unique_stg_orders_order_id.e3b841c71a"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+select
+    order_id as unique_field,
+    count(*) as n_records
+
+from "northwind"."public"."stg_orders"
+where order_id is not null
+group by order_id
+having count(*) > 1
+
+
+
+      
+    ) dbt_internal_test
+[0m14:59:42.985366 [debug] [Thread-1 (]: SQL status: SELECT 1 in 0.003 seconds
+[0m14:59:42.992366 [debug] [Thread-1 (]: On test.northwind.unique_stg_orders_order_id.e3b841c71a: ROLLBACK
+[0m14:59:43.000367 [debug] [Thread-1 (]: On test.northwind.unique_stg_orders_order_id.e3b841c71a: Close
+[0m14:59:43.009366 [info ] [Thread-1 (]: 11 of 11 PASS unique_stg_orders_order_id ....................................... [[32mPASS[0m in 0.15s]
+[0m14:59:43.018367 [debug] [Thread-1 (]: Finished running node test.northwind.unique_stg_orders_order_id.e3b841c71a
+[0m14:59:43.032368 [debug] [MainThread]: Using postgres connection "master"
+[0m14:59:43.049458 [debug] [MainThread]: On master: BEGIN
+[0m14:59:43.062695 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m14:59:43.097534 [debug] [MainThread]: SQL status: BEGIN in 0.035 seconds
+[0m14:59:43.103534 [debug] [MainThread]: On master: COMMIT
+[0m14:59:43.113537 [debug] [MainThread]: Using postgres connection "master"
+[0m14:59:43.122537 [debug] [MainThread]: On master: COMMIT
+[0m14:59:43.136535 [debug] [MainThread]: SQL status: COMMIT in 0.002 seconds
+[0m14:59:43.147536 [debug] [MainThread]: On master: Close
+[0m14:59:43.155536 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m14:59:43.161535 [debug] [MainThread]: Connection 'list_northwind_public' was properly closed.
+[0m14:59:43.169537 [debug] [MainThread]: Connection 'test.northwind.unique_stg_orders_order_id.e3b841c71a' was properly closed.
+[0m14:59:43.182051 [info ] [MainThread]: 
+[0m14:59:43.193639 [info ] [MainThread]: Finished running 11 data tests in 0 hours 0 minutes and 4.83 seconds (4.83s).
+[0m14:59:43.205300 [debug] [MainThread]: Command end result
+[0m14:59:43.254234 [info ] [MainThread]: 
+[0m14:59:43.260646 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m14:59:43.265580 [info ] [MainThread]: 
+[0m14:59:43.271474 [info ] [MainThread]: Done. PASS=11 WARN=0 ERROR=0 SKIP=0 TOTAL=11
+[0m14:59:43.278474 [debug] [MainThread]: Command `dbt test` succeeded at 14:59:43.278474 after 6.56 seconds
+[0m14:59:43.283027 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002E468C83020>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002E468CB3020>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002E468CB09E0>]}
+[0m14:59:43.289028 [debug] [MainThread]: Flushing usage events
